@@ -1,1 +1,5 @@
-const menu=document.getElementById("menu"),nav=document.getElementById("nav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});document.getElementById("year").textContent=new Date().getFullYear();
+const menu=document.getElementById("menu"),nav=document.getElementById("nav");
+if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}));}
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+const welcome=document.getElementById("welcome");if(welcome){setTimeout(()=>{welcome.classList.add("leaving");setTimeout(()=>welcome.remove(),450);},3000);}
+const form=document.getElementById("quote-form");if(form){form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form);const msg="Hello SADEB Logistics, I would like a quotation.\\n\\nName: "+d.get("name")+"\\nPhone: "+d.get("phone")+"\\nEmail: "+(d.get("email")||"Not provided")+"\\nService: "+d.get("service")+"\\nShipment details: "+d.get("details");window.open("https://wa.me/2348132608849?text="+encodeURIComponent(msg),"_blank","noopener");});}
