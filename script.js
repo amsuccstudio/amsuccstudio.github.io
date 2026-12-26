@@ -1,0 +1,3 @@
+const services=['Documentation (PAAR, shipping documents, Form M, etc.)','Clearing and forwarding','Customs clearance','Project freight management','Land transport','Goods transportation','Global consolidation'];
+document.getElementById('service-list').innerHTML=services.map((s,i)=>`<article class="service"><span>0${i+1}</span>${s}</article>`).join('');
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.getElementById('year').textContent=new Date().getFullYear();
