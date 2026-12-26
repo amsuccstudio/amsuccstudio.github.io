@@ -8,3 +8,20 @@
 #quote-form textarea{resize:vertical}#quote-form button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700}
 #faq{background:#f0f4f8}#faq details{background:white;border:1px solid #dce3ed;border-radius:10px;padding:16px 20px;margin:12px 0}#faq summary{cursor:pointer;font-weight:700}#faq details p{margin:12px 0 0}
 #welcome{position:fixed;inset:0;z-index:1000;background:#071e42;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;transition:opacity .45s;pointer-events:none}#welcome.leaving{opacity:0}.welcome-mark{font:bold italic 64px Georgia;color:#f5b51b;border:3px solid #f5b51b;border-radius:50%;padding:8px 20px;animation:welcomePulse 1.2s ease-in-out infinite alternate}#welcome span{color:#ffca44;letter-spacing:2px;font-size:14px}@keyframes welcomePulse{from{transform:scale(.9);opacity:.7}to{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.welcome-mark{animation:none}}
+
+/* Four-second welcome: logo down, name left, company text right, tagline up */
+#welcome .welcome-mark{animation:enterTop .8s ease both}
+#welcome strong{display:flex;justify-content:center;gap:.25em;flex-wrap:wrap;font-size:clamp(24px,5vw,52px);line-height:1.2}
+#welcome .welcome-name{font:inherit;letter-spacing:inherit;color:#fff;animation:enterLeft .9s .35s ease both}
+#welcome .welcome-rest{font:inherit;letter-spacing:inherit;color:#fff;animation:enterRight .9s .55s ease both}
+#welcome .welcome-tagline{animation:enterBottom .9s .9s ease both}
+@keyframes enterTop{from{opacity:0;transform:translateY(-100px)}to{opacity:1;transform:translateY(0)}}
+@keyframes enterLeft{from{opacity:0;transform:translateX(-100px)}to{opacity:1;transform:translateX(0)}}
+@keyframes enterRight{from{opacity:0;transform:translateX(100px)}to{opacity:1;transform:translateX(0)}}
+@keyframes enterBottom{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.footer-inner{align-items:flex-start;display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:36px}
+.footer-inner h3{color:#f5b51b;font-size:22px}
+.footer-links a{display:block;text-decoration:none;margin:8px 0}
+.footer-links a:hover{text-decoration:underline;color:#ffca44}
+@media(max-width:700px){.footer-inner{display:flex;flex-direction:column;gap:24px}.copyright{text-align:center}}
+@media(prefers-reduced-motion:reduce){#welcome *{animation:none!important}}
