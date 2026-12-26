@@ -25,3 +25,17 @@
 .footer-links a:hover{text-decoration:underline;color:#ffca44}
 @media(max-width:700px){.footer-inner{display:flex;flex-direction:column;gap:24px}.copyright{text-align:center}}
 @media(prefers-reduced-motion:reduce){#welcome *{animation:none!important}}
+
+/* Service cards and accessible detail dialog */
+.service{cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.service:focus-within{outline:2px solid #b47b0a;outline-offset:3px}
+.service img{transition:filter .25s ease}
+.service:hover img{filter:brightness(1.06)}
+.service-dialog{width:min(560px,92vw);max-height:85vh;overflow:auto;border:0;border-radius:18px;padding:0;color:#10213d;box-shadow:0 20px 70px #0005}
+.service-dialog::backdrop{background:#071e42b8}
+.service-dialog img{width:100%;height:200px;object-fit:cover;display:block}
+.dialog-body{padding:24px}.dialog-body ul{padding-left:22px}.dialog-close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:38px;height:38px;background:white;color:#071e42;font-size:25px;cursor:pointer}
+body.dialog-open{overflow:hidden}
+.reveal-ready{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal-ready.revealed{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.reveal-ready{opacity:1;transform:none;transition:none}}
