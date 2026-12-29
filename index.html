@@ -25,6 +25,8 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     
+    html { overflow-x: hidden; }
+
     body { 
       font-family: 'Poppins', sans-serif; 
       color: var(--black); 
@@ -229,17 +231,35 @@
     .field input, .field select, .field textarea { width: 100%; padding: 13px; font: 400 16px 'Poppins', sans-serif; border: 1px solid #ddd; border-radius: 4px; background: var(--white); color: var(--black); }
     .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--carton); }
     .locations { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .locations label { cursor: pointer; }
-    .locations input { position: absolute; opacity: 0; }
+    .locations label { cursor: pointer; position: relative; }
+    .locations label input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; opacity: 0; }
     .locations span { display: block; text-align: center; padding: 16px 8px; border: 2px solid #ddd; border-radius: 6px; }
     .locations input:checked + span { border-color: var(--carton); background: var(--carton); }
     .locations input:focus-visible + span { outline: 2px solid var(--black); }
     .booking-form button { border: 0; cursor: pointer; font-family: inherit; }
-    [aria-disabled="true"], .booking-form fieldset:disabled * { cursor: not-allowed !important; }
-    .btn[aria-disabled="true"]:hover { background: var(--carton); transform: none; box-shadow: none; }
-    .nav-links .book-btn[aria-disabled="true"]:hover { background: var(--carton); }
-    .social-icons a[aria-disabled="true"]:hover { color: var(--white); transform: none; }
+    .booking { scroll-margin-top: 70px; }
+    #form-note, #toast { text-align: center; font-weight: 600; }
+    #toast { position: fixed; left: 50%; bottom: 25px; transform: translateX(-50%); background: var(--carton); color: var(--black); padding: 12px 24px; border-radius: 30px; z-index: 2000; display: none; white-space: nowrap; }
     @media (max-width: 500px) { .booking-form fieldset { grid-template-columns: 1fr; } }
+
+    /* --- ADDED SECTIONS --- */
+    .trust { background: var(--carton); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 35px; padding: 18px 5%; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .trust span::before { content: '✦'; margin-right: 8px; }
+    .essentials { font-size: 1.4rem; margin: 45px 0 8px; }
+    .places { background: var(--black); color: var(--white); text-align: center; padding: 70px 5%; }
+    .places .section-title { color: var(--white); }
+    .places .section-sub { color: #aaa; }
+    .places-grid { max-width: 750px; }
+    .place { border: 1px solid #333; border-radius: 8px; padding: 30px 20px; }
+    .place h3 { color: var(--carton); font-size: 1.6rem; }
+    .place p { color: #aaa; margin: 8px 0 20px; }
+    #locations, #about, #services, #gallery { scroll-margin-top: 65px; }
+    .gallery-item { cursor: zoom-in; }
+    .float { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 55px; height: 55px; border-radius: 50%; display: grid; place-items: center; background: #188d55; color: var(--white); font-size: 1.8rem; }
+    .lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.95); display: none; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92%; max-height: 85%; }
+    .lightbox button { position: absolute; top: 10px; right: 20px; background: none; border: 0; color: var(--white); font-size: 2.5rem; cursor: pointer; }
 
     /* --- FOOTER / CONTACT --- */
     .footer { 
@@ -291,16 +311,19 @@
       .hero h1 { font-size: 2rem; }
       .hero p { font-size: 0.85rem; }
       
-      .hamburger { display: block; }
+      /* blur on the navbar traps the hidden menu inside it and widens the page */
+      .navbar { backdrop-filter: none; }
+      .hamburger { display: block; position: relative; }
       .nav-links { 
-        position: fixed; top: 0; right: -100%; 
+        position: fixed; top: 0; right: 0; 
+        clip-path: inset(0 0 0 100%); visibility: hidden; 
         height: 100vh; width: 70%; 
         background: var(--black); 
         flex-direction: column; justify-content: center; 
         transition: 0.4s ease; 
         box-shadow: -5px 0 15px rgba(0,0,0,0.5);
       }
-      .nav-links.active { right: 0; }
+      .nav-links.active { clip-path: inset(0 0 0 -20px); visibility: visible; }
       .nav-links a { margin: 15px 0; font-size: 1.1rem; }
       .nav-links .book-btn { margin-left: 0; margin-top: 20px; }
       
@@ -327,7 +350,8 @@
       <a href="#about" class="nav-link">About</a>
       <a href="#services" class="nav-link">Services</a>
       <a href="#gallery" class="nav-link">Gallery</a>
-      <a class="book-btn" data-contact="chat" aria-disabled="true">Book Now</a>
+      <a href="#locations" class="nav-link">Locations</a>
+      <a class="book-btn" href="#booking" data-contact="chat">Book Now</a>
     </div>
   </nav>
 
@@ -341,16 +365,20 @@
       <div class="hero-text active" id="text-1">
         <h1>Crafting Flawless Installs.</h1>
         <p>Confidence starts with your crown 👑</p>
-        <a class="btn" data-contact="book" aria-disabled="true">Book an Appointment</a>
+        <a class="btn" href="#booking" data-contact="book">Book an Appointment</a>
       </div>
       
       <div class="hero-text" id="text-2">
         <h1>Your Ultimate Accessory.</h1>
         <p>Premium Wig Styling in Offa & Lagos</p>
-        <a class="btn" data-contact="book" aria-disabled="true">View Services</a>
+        <a href="#services" class="btn">View Services</a>
       </div>
     </div>
   </section>
+
+  <div class="trust">
+    <span>Beauty with care</span><span>Personalised service</span><span>Style that speaks</span><span>Made for your confidence</span>
+  </div>
 
   <!-- ABOUT THE STYLIST -->
   <section class="about" id="about">
@@ -388,7 +416,7 @@
   <section class="gallery" id="gallery">
     <div class="gallery-header">
       <h2 class="section-title fade-up">The Gallery</h2>
-      <p class="section-sub fade-up">A showcase of flawless installs and custom looks.</p>
+      <p class="section-sub fade-up">A showcase of flawless installs and custom looks. Tap a photo to enlarge it.</p>
     </div>
     <div class="gallery-grid">
       <div class="gallery-item">
@@ -408,6 +436,19 @@
     <h2 class="fade-up">The Cuzzywest Experience</h2>
     <p class="fade-up delay-1">Premium packaging for premium clients. When you book with us, you get an exclusive brand experience from start to finish.</p>
     <img src="https://i.postimg.cc/DysBsYqK/52C1224E-A878-48F7-B028-9D8F5C0D6EF9.webp" alt="Cuzzywest Custom Bag" class="fade-up delay-2">
+    <h3 class="essentials">Hair Essentials</h3>
+    <p>Ask about our hair products and essentials to help you care for your look.</p>
+    <a href="#booking" class="btn">Make an Enquiry</a>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="places" id="locations">
+    <h2 class="section-title">Find Us</h2>
+    <p class="section-sub">Pick the location closest to you.</p>
+    <div class="services-grid places-grid">
+      <div class="place"><h3>Offa</h3><p>Kwara State. Appointments and enquiries.</p><a href="#booking" class="btn" data-pick="0">Book in Offa</a></div>
+      <div class="place"><h3>Lagos</h3><p>Lagos State. Appointments and enquiries.</p><a href="#booking" class="btn" data-pick="1">Book in Lagos</a></div>
+    </div>
   </section>
 
   <!-- BOOKING FORM -->
@@ -417,7 +458,7 @@
       <p class="section-sub">Choose your location and tell us what you need.</p>
     </div>
     <form class="booking-form" id="booking-form">
-      <fieldset id="booking-fields" disabled>
+      <fieldset id="booking-fields">
         <div class="field full">
           <span>Select your location</span>
           <div class="locations">
@@ -433,11 +474,14 @@
             <option>Custom Install</option>
             <option>Wig Customization</option>
             <option>Wig Revamping</option>
+            <option>Hair Essentials</option>
+            <option>Consultation</option>
           </select>
         </label>
         <label class="field">Preferred date<input name="date" type="date"></label>
         <label class="field full">Message (optional)<textarea name="message" rows="4"></textarea></label>
         <button type="submit" class="btn full">Send via WhatsApp</button>
+        <p class="full" id="form-note" role="status"></p>
       </fieldset>
     </form>
   </section>
@@ -449,15 +493,19 @@
     
     <!-- Social Icons (links are set in the script below) -->
     <div class="social-icons fade-up">
-      <a data-contact="instagram" aria-disabled="true" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-      <a data-contact="facebook" aria-disabled="true" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-      <a data-contact="tiktok" aria-disabled="true" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" data-contact="instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" data-contact="facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" data-contact="tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
     </div>
 
-    <a class="btn fade-up" data-contact="enquiry" aria-disabled="true">Chat on WhatsApp</a>
+    <a class="btn fade-up" href="#booking" data-contact="enquiry">Chat on WhatsApp</a>
     <p class="copyright">&copy; 2026 Cuzzywest Hairssentials. All rights reserved.</p>
      <p>Developed by <a class="studio-credit" href="https://amsuccstudio.netlify.app">AMSUCC Studio</a>.</p>
   </footer>
+
+  <a class="float" href="#booking" data-contact="enquiry" aria-label="WhatsApp enquiry"><i class="fab fa-whatsapp"></i></a>
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged photo"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+  <div id="toast" role="status"></div>
 
   <!-- JAVASCRIPT -->
   <script>
@@ -481,14 +529,39 @@
         a.href = url;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.removeAttribute('aria-disabled');
-      });
-      document.getElementById('booking-fields').disabled = false;
+        });
     }
+
+    // social icons without a link yet
+    document.querySelectorAll('.social-icons a').forEach(a => a.addEventListener('click', e => {
+      if (a.getAttribute('href') !== '#') return;
+      e.preventDefault();
+      const t = document.getElementById('toast');
+      t.textContent = 'Coming soon';
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2000);
+    }));
+
+    // "Book in Offa / Lagos" pre-selects that location
+    document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+      document.querySelectorAll('[name=location]')[a.dataset.pick].checked = true;
+    }));
+
+    // tap a gallery photo to enlarge it
+    const box = document.getElementById('lightbox');
+    document.querySelectorAll('.gallery-item img').forEach(img => img.addEventListener('click', () => {
+      box.querySelector('img').src = img.src;
+      box.querySelector('img').alt = img.alt;
+      box.classList.add('open');
+    }));
+    box.addEventListener('click', e => { if (e.target.tagName !== 'IMG') box.classList.remove('open'); });
 
     document.getElementById('booking-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (!LIVE || !WHATSAPP) return;
+      if (!LIVE || !WHATSAPP) {
+        document.getElementById('form-note').textContent = 'Online booking is not yet available.';
+        return;
+      }
       const d = new FormData(e.target);
       const text = ['Hello Cuzzywest, I would like to book an appointment.',
         'Name: ' + d.get('name'), 'Phone: ' + d.get('phone'),
